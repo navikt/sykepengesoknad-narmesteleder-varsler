@@ -13,6 +13,5 @@ data class NarmesteLederLeesah(
     val narmesteLederEpost: String,
     val aktivFom: LocalDate,
     val aktivTom: LocalDate?,
-    val arbeidsgiverForskutterer: Boolean?,
     val timestamp: OffsetDateTime,
 )

@@ -60,7 +60,6 @@ private fun NarmesteLederLeesah.tilNarmesteLeder(id: String?): NarmesteLeder =
         narmesteLederTelefonnummer = narmesteLederTelefonnummer,
         narmesteLederEpost = narmesteLederEpost,
         aktivFom = aktivFom,
-        arbeidsgiverForskutterer = arbeidsgiverForskutterer,
         timestamp = timestamp.toInstant(),
         oppdatert = Instant.now(),
     )

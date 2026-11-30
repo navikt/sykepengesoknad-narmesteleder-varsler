@@ -206,7 +206,6 @@ class VarselTest : FellesTestOppsett() {
                 narmesteLederEpost = "sjefen@bedriften.nav",
                 aktivFom = LocalDate.now(),
                 aktivTom = null,
-                arbeidsgiverForskutterer = true,
                 timestamp = OffsetDateTime.now(ZoneOffset.UTC),
             )
         sendNarmesteLederLeesah(narmesteLederLeesah)
