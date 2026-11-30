@@ -153,6 +153,5 @@ fun getNarmesteLederLeesah(
         narmesteLederEpost = epost,
         aktivFom = LocalDate.now(),
         aktivTom = aktivTom,
-        arbeidsgiverForskutterer = true,
         timestamp = OffsetDateTime.now(ZoneOffset.UTC),
     )

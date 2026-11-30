@@ -47,8 +47,7 @@ Applikasjonen har en database i GCP. Tabellen `planlagt varsel` holder oversikt 
 varsler. Tabellen inkluderer fødselsnummer, orgnummer og sykpengesøknad_id og er derfor personidentifiserbar. Det
 slettes ikke data fra tabellen.
 
-Tabellen `narmeste leder` holder oversikt over alle **aktive** nærmesteleder-relasjoner og forskutteringsstatus for
-nærmesteleder-skjemaet. Dataene er personidentifiserbare. Det slettes ikke fra tabellen.
+Tabellen `narmeste leder` holder oversikt over alle **aktive** nærmesteleder-relasjoner. Dataene er personidentifiserbare. Det slettes ikke fra tabellen.
 
 # Utvikling
 

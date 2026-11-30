@@ -23,7 +23,6 @@ class DokNotValidatorTest {
             narmesteLederTelefonnummer = "40000000",
             narmesteLederEpost = "test@nav.no",
             aktivFom = LocalDate.now(),
-            arbeidsgiverForskutterer = true,
             timestamp = Instant.now(),
             oppdatert = Instant.now(),
         )
