@@ -67,7 +67,7 @@ class VarselTest : FellesTestOppsett() {
             .iterator()
             .asSequence()
             .toList()
-            .isEmpty()
+            .shouldBeEmpty()
 
         val arbeidsledig =
             SykepengesoknadDTO(
@@ -306,13 +306,6 @@ class VarselTest : FellesTestOppsett() {
         await().atMost(2, SECONDS).until {
             planlagtVarselRepository.findBySykepengesoknadId(id).size == 1
         }
-        val allePlanlagte =
-            planlagtVarselRepository
-                .findAll()
-                .iterator()
-                .asSequence()
-                .toList()
-        allePlanlagte.toString()
         val planlagtVarsel = planlagtVarselRepository.findBySykepengesoknadId(id).first()
         planlagtVarsel.varselType shouldBe SENDT_SYKEPENGESOKNAD
         planlagtVarsel.status shouldBe PLANLAGT
