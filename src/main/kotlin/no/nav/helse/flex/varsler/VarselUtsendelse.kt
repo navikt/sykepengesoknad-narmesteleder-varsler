@@ -144,12 +144,16 @@ class VarselUtsendelse(
     ): NotifikasjonMedkontaktInfo {
         val notifikasjon =
             when (planlagtVarsel.varselType) {
-                PlanlagtVarselType.SENDT_SYKEPENGESOKNAD -> skapSendtSøknadVarsel(planlagtVarsel.id!!, narmesteLeder)
-                PlanlagtVarselType.MANGLENDE_SYKEPENGESOKNAD ->
+                PlanlagtVarselType.SENDT_SYKEPENGESOKNAD -> {
+                    skapSendtSøknadVarsel(planlagtVarsel.id!!, narmesteLeder)
+                }
+
+                PlanlagtVarselType.MANGLENDE_SYKEPENGESOKNAD -> {
                     skapManglendeSøknadVarsel(
                         planlagtVarsel.id!!,
                         narmesteLeder,
                     )
+                }
             }
         return notifikasjon
     }
