@@ -3,6 +3,7 @@ package no.nav.helse.flex.kafka
 import io.confluent.kafka.serializers.KafkaAvroSerializer
 import io.confluent.kafka.serializers.KafkaAvroSerializerConfig
 import no.nav.doknotifikasjon.schemas.NotifikasjonMedkontaktInfo
+import org.apache.avro.util.ClassSecurityValidator
 import org.apache.kafka.clients.CommonClientConfigs
 import org.apache.kafka.clients.consumer.ConsumerConfig
 import org.apache.kafka.clients.producer.KafkaProducer
@@ -22,6 +23,11 @@ import java.time.Duration
 private const val JAVA_KEYSTORE = "JKS"
 private const val PKCS12 = "PKCS12"
 
+private val trustedAvroPackages =
+    listOf(
+        "no.nav.doknotifikasjon.schemas",
+    )
+
 @Configuration
 class KafkaConfig(
     @param:Value("\${KAFKA_BROKERS}") private val kafkaBrokers: String,
@@ -34,6 +40,17 @@ class KafkaConfig(
     @param:Value("\${KAFKA_SCHEMA_REGISTRY_USER}") private val kafkaSchemaRegistryUsername: String,
     @param:Value("\${KAFKA_SCHEMA_REGISTRY_PASSWORD}") private val kafkaSchemaRegistryPassword: String,
 ) {
+    init {
+        ClassSecurityValidator.setGlobal(
+            ClassSecurityValidator.composite(
+                ClassSecurityValidator.DEFAULT,
+                { clazz ->
+                    trustedAvroPackages.any { clazz.name.startsWith("$it.") }
+                },
+            ),
+        )
+    }
+
     fun commonConfig() =
         mapOf(
             CommonClientConfigs.BOOTSTRAP_SERVERS_CONFIG to kafkaBrokers,
