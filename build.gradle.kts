@@ -28,7 +28,7 @@ val logstashLogbackEncoderVersion = "9.0"
 val kotestVersion = "6.3.0"
 val sykepengesoknadKafkaVersion = "2026.12.02-12.38-6abf18c9"
 val confluentVersion = "8.2.1"
-val doknotifikasjonAvroVersion = "1.1.11"
+val doknotifikasjonAvroVersion = "2.0.0"
 val mockWebServerVersion = "5.5.1"
 
 dependencies {
